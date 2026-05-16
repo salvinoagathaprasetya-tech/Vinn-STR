@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Vinn STR - Digital Marketplace Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0f;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7c3aed;
+            border-radius: 10px;
+        }
+
+        /* Glow Effects */
+        .glow-text {
+            text-shadow: 0 0 10px rgba(124, 58, 237, 0.5), 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            border-bottom: 1px solid rgba(124, 58, 237, 0.3);
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a855f7, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #a855f7;
+            text-shadow: 0 0 8px #a855f7;
+        }
+
+        .admin-btn {
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at 30% 10%, rgba(124,58,237,0.15), transparent);
+            padding: 6rem 2rem 3rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #a855f7, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            margin-top: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Search & Filter */
+        .search-section {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            background: #1e1e2e;
+            border-radius: 50px;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid #2d2d44;
+            transition: 0.3s;
+        }
+
+        .search-box:focus-within {
+            border-color: #a855f7;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+        }
+
+        .search-box i {
+            color: #a855f7;
+        }
+
+        .search-box input {
+            background: none;
+            border: none;
+            color: white;
+            width: 100%;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .category-filter {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .filter-chip {
+            background: #1e1e2e;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid #2d2d44;
+            font-size: 0.9rem;
+        }
+
+        .filter-chip.active, .filter-chip:hover {
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(124, 58, 237, 0.4);
+        }
+
+        /* Products Grid */
+        .products-section {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #a855f7;
+            padding-left: 1rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #13131f, #0d0d15);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(5px);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #a855f7;
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.3), 0 0 20px rgba(6, 182, 212, 0.2);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #1a1a2e;
+        }
+
+        .no-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1e1e2e, #13131f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a855f7;
+            font-size: 3rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-category {
+            font-size: 0.8rem;
+            color: #a855f7;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #06b6d4;
+            margin: 0.75rem 0;
+        }
+
+        .product-desc {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .btn-order {
+            width: 100%;
+            background: linear-gradient(90deg, #7c3aed, #06b6d4);
+            border: none;
+            padding: 0.8rem;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-order:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.6);
+        }
+
+        /* Floating WhatsApp */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.5);
+            transition: 0.3s;
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: #07070c;
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+            border-top: 1px solid #1e1e2e;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .social-icons a {
+            color: white;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #a855f7;
+        }
+
+        /* Modal & Toast */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: #10b981;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+            display: none;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">Vinn STR</div>
+        <div class="nav-links">
+            <a href="#" onclick="showHome()">Home</a>
+            <a href="#" onclick="showAdminPanel()" class="admin-btn">Admin Panel</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div id="app">
+    <!-- Home Page -->
+    <div id="homePage">
+        <div class="hero">
+            <div>
+                <h1 class="glow-text">Vinn STR</h1>
+                <p>Premium Digital Marketplace • Jasa & Top Up Terpercaya</p>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Cari produk..." onkeyup="renderProducts()">
+            </div>
+        </div>
+
+        <div class="category-filter" id="categoryFilter"></div>
+
+        <div class="products-section">
+            <h2 class="section-title">✨ Produk Terbaru</h2>
+            <div class="products-grid" id="latestProducts"></div>
+        </div>
+
+        <div class="products-section">
+            <h2 class="section-title">🔥 Produk Populer</h2>
+            <div class="products-grid" id="popularProducts"></div>
+        </div>
+
+        <div class="products-section">
+            <h2 class="section-title">📦 Semua Produk</h2>
+            <div class="products-grid" id="allProducts"></div>
+        </div>
+    </div>
+
+    <!-- Admin Panel (hidden) -->
+    <div id="adminPanel" style="display: none; padding-top: 100px; max-width: 1400px; margin: auto; padding: 100px 2rem 2rem;">
+        <div class="login-form" id="loginForm" style="max-width: 400px; margin: auto; background: #1e1e2e; padding: 2rem; border-radius: 20px;">
+            <h2>Login Admin</h2>
+            <input type="text" id="loginUsername" placeholder="Username" style="width:100%; padding:12px; margin:10px 0; background:#0d0d15; border:1px solid #333; color:white; border-radius:10px;">
+            <input type="password" id="loginPassword" placeholder="Password" style="width:100%; padding:12px; margin:10px 0; background:#0d0d15; border:1px solid #333; color:white; border-radius:10px;">
+            <button onclick="adminLogin()" class="btn-order" style="margin-top:10px;">Login</button>
+        </div>
+
+        <div id="dashboard" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <h2>📊 Dashboard Admin</h2>
+                <div>
+                    <button onclick="logoutAdmin()" style="background:red; padding:8px 20px; border-radius:30px; border:none; color:white;">Logout</button>
+                </div>
+            </div>
+            <div style="margin: 2rem 0;">
+                <button onclick="showAddProductForm()" class="filter-chip">+ Tambah Produk Baru</button>
+                <button onclick="showSettings()" class="filter-chip">⚙️ Pengaturan WhatsApp</button>
+            </div>
+
+            <!-- Form Tambah Produk -->
+            <div id="addProductForm" style="display: none; background:#1e1e2e; padding: 1.5rem; border-radius: 20px; margin-bottom: 2rem;">
+                <h3>Tambah/Edit Produk</h3>
+                <input type="text" id="prodName" placeholder="Nama Produk" style="width:100%; margin:8px 0; padding:10px; background:#0d0d15; border:1px solid #333; color:white;">
+                <input type="number" id="prodPrice" placeholder="Harga (Rp)" style="width:100%; margin:8px 0; padding:10px; background:#0d0d15; border:1px solid #333; color:white;">
+                <textarea id="prodDesc" placeholder="Deskripsi" style="width:100%; margin:8px 0; padding:10px; background:#0d0d15; border:1px solid #333; color:white;"></textarea>
+                <input type="text" id="prodCategory" placeholder="Kategori (contoh: Jasa Suntik, Top Up, File FF)" style="width:100%; margin:8px 0; padding:10px; background:#0d0d15; border:1px solid #333; color:white;">
+                <input type="text" id="prodImage" placeholder="URL Gambar (opsional, kosongkan untuk teks saja)" style="width:100%; margin:8px 0; padding:10px; background:#0d0d15; border:1px solid #333; color:white;">
+                <label style="display:flex; align-items:center; gap:10px; margin:10px 0;">
+                    <input type="checkbox" id="prodPopular"> Produk Populer
+                </label>
+                <button onclick="saveProduct()" class="btn-order">Simpan Produk</button>
+                <button onclick="cancelProductForm()" style="margin-top:10px; background:#333;">Batal</button>
+            </div>
+
+            <!-- Settings WA -->
+            <div id="settingsForm" style="display: none; background:#1e1e2e; padding: 1.5rem; border-radius: 20px; margin-bottom: 2rem;">
+                <h3>Pengaturan WhatsApp</h3>
+                <input type="text" id="waNumber" placeholder="Nomor WhatsApp (6285785027376)" style="width:100%; margin:8px 0; padding:10px; background:#0d0d15; border:1px solid #333; color:white;">
+                <textarea id="waMessageTemplate" placeholder="Template pesan otomatis (gunakan {product_name} untuk nama produk)" style="width:100%; margin:8px 0; padding:10px; background:#0d0d15; border:1px solid #333; color:white; height:100px;"></textarea>
+                <button onclick="saveWASettings()" class="btn-order">Simpan Pengaturan</button>
+            </div>
+
+            <h3>📋 Daftar Produk</h3>
+            <div id="adminProductList" style="display: grid; gap: 1rem; margin-top: 1rem;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Floating WhatsApp -->
+<a href="#" id="whatsappFloat" class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<footer>
+    <div class="footer-content">
+        <div>
+            <h3>Vinn STR</h3>
+            <p>Marketplace digital premium</p>
+        </div>
+        <div>
+            <h3>Kontak</h3>
+            <p><i class="fab fa-whatsapp"></i> +62 857-8502-7376</p>
+        </div>
+        <div class="social-icons">
+            <h3>Ikuti Kami</h3>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 2rem; color: #555;">© 2026 Vinn STR • All rights reserved</div>
+</footer>
+
+<div id="toastMsg" class="toast"></div>
+
+<script>
+    // Data Default + LocalStorage
+    let products = [];
+    let adminLogged = false;
+    let waConfig = {
+        number: "6285785027376",
+        messageTemplate: "Assalamualaikum kak, saya mau beli {product_name}."
+    };
+
+    function loadData() {
+        const storedProducts = localStorage.getItem('vinn_products');
+        if(storedProducts) {
+            products = JSON.parse(storedProducts);
+        } else {
+            products = [
+                { id: Date.now()+1, name: "TikTok 5 Followers + 5 Like + 5 Comment", price: 10000, description: "Jasa suntik tiktok murah cepat", category: "Jasa Suntik", imageUrl: "", isPopular: true, isTextOnly: false },
+                { id: Date.now()+2, name: "Free Fire Diamond 100", price: 25000, description: "Top up diamond FF instant", category: "Top Up Digital", imageUrl: "", isPopular: true },
+                { id: Date.now()+3, name: "Akun Free Fire Sultan", price: 150000, description: "Akun FF level tinggi banyak skin", category: "Akun Free Fire", imageUrl: "", isPopular: false },
+                { id: Date.now()+4, name: "Jasa Website Modern", price: 500000, description: "Pembuatan website premium responsive", category: "Jasa Pembuatan Website", imageUrl: "", isPopular: true }
+            ];
+            saveProducts();
+        }
+
+        const storedWA = localStorage.getItem('vinn_wa');
+        if(storedWA) waConfig = JSON.parse(storedWA);
+    }
+
+    function saveProducts() {
+        localStorage.setItem('vinn_products', JSON.stringify(products));
+    }
+
+    function saveWA() {
+        localStorage.setItem('vinn_wa', JSON.stringify(waConfig));
+    }
+
+    // Render Categories & Products
+    function getAllCategories() {
+        let cats = ['Semua', ...new Set(products.map(p => p.category))];
+        return cats;
+    }
+
+    let activeCategory = "Semua";
+
+    function renderCategoryFilter() {
+        const cats = getAllCategories();
+        const container = document.getElementById('categoryFilter');
+        if(!container) return;
+        container.innerHTML = cats.map(cat => `<div class="filter-chip ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</div>`).join('');
+    }
+
+    function setCategory(cat) {
+        activeCategory = cat;
+        renderCategoryFilter();
+        renderProducts();
+    }
+
+    function renderProducts() {
+        const searchTerm = document.getElementById('searchInput')?.value.toLowerCase() || '';
+        let filtered = products.filter(p => 
+            (activeCategory === 'Semua' || p.category === activeCategory) &&
+            (p.name.toLowerCase().includes(searchTerm) || p.description.toLowerCase().includes(searchTerm))
+        );
+
+        // Latest (3 terbaru)
+        const latest = [...products].reverse().slice(0, 4);
+        // Popular
+        const popular = products.filter(p => p.isPopular).slice(0, 4);
+        
+        renderProductGrid('latestProducts', latest);
+        renderProductGrid('popularProducts', popular);
+        renderProductGrid('allProducts', filtered);
+    }
+
+    function renderProductGrid(elementId, productArray) {
+        const container = document.getElementById(elementId);
+        if(!container) return;
+        if(productArray.length === 0) {
+            container.inner
